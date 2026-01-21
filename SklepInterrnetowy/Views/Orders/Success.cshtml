@@ -1,0 +1,20 @@
+﻿@model SklepInterrnetowy.Models.Order
+
+@{
+    ViewData["Title"] = "Zamówienie złożone";
+}
+
+<h1>Zamówienie złożone ✅</h1>
+
+<p>Numer zamówienia: <strong>@Model.Id</strong></p>
+<p>Data: @Model.OrderDate</p>
+
+<h3>Pozycje</h3>
+<ul>
+    @foreach (var item in Model.OrderItems ?? new List<SklepInterrnetowy.Models.OrderItem>())
+    {
+        <li>@item.Product?.Name — ilość: @item.Quantity</li>
+    }
+</ul>
+
+<a asp-controller="Products" asp-action="Index" class="btn btn-secondary">Wróć do produktów</a>

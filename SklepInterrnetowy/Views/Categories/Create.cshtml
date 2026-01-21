@@ -1,0 +1,31 @@
+﻿@model SklepInterrnetowy.Models.Category
+
+@{
+    ViewData["Title"] = "Dodaj kategorię";
+}
+
+<h1>Dodaj kategorię</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-6 col-lg-4">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Nazwa kategorii</label>
+                <input asp-for="Name" class="form-control" placeholder="np. Narty, Buty narciarskie, Kaski" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Zapisz</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Anuluj</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
