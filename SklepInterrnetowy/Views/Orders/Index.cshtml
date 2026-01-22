@@ -1,0 +1,44 @@
+﻿@model IEnumerable<SklepInterrnetowy.Models.Order>
+
+@{
+    ViewData["Title"] = "Moje zamówienia";
+}
+
+<h1>Moje zamówienia</h1>
+
+@if (!Model.Any())
+{
+    <p>Nie masz jeszcze żadnych zamówień.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Numer</th>
+                <th>Data</th>
+                <th>Pozycje</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td>@o.Id</td>
+                    <td>@o.OrderDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>
+                        <ul class="mb-0">
+                            @foreach (var item in o.OrderItems)
+                            {
+                                <li>
+                                    @item.Name (@item.Quantity szt.)
+
+                                </li>
+                            }
+                        </ul>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

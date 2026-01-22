@@ -20,6 +20,9 @@ namespace SklepInterrnetowy.Models
         [StringLength(500)]
         public string? Description { get; set; }
 
+        [Display(Name = "Zdjęcie (URL)")]
+        [StringLength(500)]
+        public string? ImageUrl { get; set; }
         [Required]
         public int CategoryId { get; set; }
         public Category? Category { get; set; }

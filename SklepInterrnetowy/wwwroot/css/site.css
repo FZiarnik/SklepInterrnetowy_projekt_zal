@@ -29,3 +29,24 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+* {
+    box-sizing: border-box;
+}
+
+
+#iezb {
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+    background-size: contain;
+    background-image: url("https://hski.pl/wp-content/uploads/2015/11/htdktkpTURBXy8zNGMwY2IzMDJhMDZmYjljOWU4NTg3MWI0ODBiNGUzMi5qcGeSlQMAPs0D6M0CMpMFzQMgzQHC.jpg");
+    background-color: #1eb3d3;
+}
+
+#iv7l {
+    padding: 10px;
+    font-family: Comic Sans MS, cursive, sans-serif;
+    text-align: center;
+    font-size: 50px;
+    color: #a80cbc;
+}

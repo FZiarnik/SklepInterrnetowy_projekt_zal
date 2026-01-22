@@ -53,7 +53,7 @@ namespace SklepInterrnetowy.Controllers
 
             var userId = _userManager.GetUserId(User);
             if (string.IsNullOrEmpty(userId))
-                return Challenge(); // brak zalogowania
+                return Challenge();
 
             var product = await _context.Products.FirstOrDefaultAsync(p => p.Id == vm.ProductId);
             if (product == null)
@@ -69,7 +69,9 @@ namespace SklepInterrnetowy.Controllers
             order.OrderItems.Add(new OrderItem
             {
                 ProductId = product.Id,
+                Name = product.Name,
                 Quantity = vm.Quantity
+                
             });
 
             _context.Orders.Add(order);
@@ -90,5 +92,22 @@ namespace SklepInterrnetowy.Controllers
 
             return View(order);
         }
+        // GET: Orders/My
+        public async Task<IActionResult> My()
+        {
+            var userId = _userManager.GetUserId(User);
+            if (string.IsNullOrEmpty(userId))
+                return Challenge();
+
+            var orders = await _context.Orders
+                .Where(o => o.UserId == userId)
+                .Include(o => o.OrderItems)
+                .OrderByDescending(o => o.OrderDate)
+                .ToListAsync();
+
+            return View(orders);
+        }
+
     }
+
 }
