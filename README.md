@@ -88,8 +88,8 @@ Po zalogowaniu użytkownik ma dostęp do listy swoich zamówień.
 TWORZENIE UŻYTKOWNIKÓW
 Użytkownicy mogą tworzyć konta poprzez formularz rejestracji dostępny na stronie.
 Dodatkowo w aplikacji automatycznie tworzone są konta testowe:
-- konto administratora
-- konto zwykłego użytkownika
+- konto administratora admin@sklep.local pswd:Admin123!
+- konto zwykłego użytkownika user@sklep.local pswd:User123!
 
 DODAWANIE PRODUKTÓW
 Produkty dodawane są przez administratora za pomocą formularza w panelu produktów.
